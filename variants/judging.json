@@ -1,0 +1,7 @@
+{
+  "name": "judging",
+  "appId": "PLACEHOLDER-judging-app-id (ari:cloud:ecosystem::app/... from `forge register`)",
+  "distribution": "Forge install link (Sharing), unlicensed, never submitted to Marketplace",
+  "env": { "HL_VARIANT": "judging" },
+  "notes": "Used for Devpost: the install link judges click. Must stay Sharing so it can be installed by link."
+}

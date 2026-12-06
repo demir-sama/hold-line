@@ -1,0 +1,7 @@
+{
+  "name": "marketplace",
+  "appId": "PLACEHOLDER-marketplace-app-id (ari:cloud:ecosystem::app/... from `forge register`)",
+  "distribution": "Submitted to Atlassian Marketplace as a free Jira-only app",
+  "env": { "HL_VARIANT": "marketplace" },
+  "notes": "An app submitted to Marketplace cannot also be shared by install link. Keep Jira-only: multi-app compatibility would force a paid listing."
+}
