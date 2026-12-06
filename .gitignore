@@ -10,3 +10,4 @@ build/
 # Forge credentials must never be committed
 .forge-credentials*
 FORGE_API_TOKEN*
+static/assets/logo.png
