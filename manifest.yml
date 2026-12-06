@@ -1,0 +1,165 @@
+# GENERATED from manifest.template.yml + variants/judging.json by scripts/render-manifest.mjs. Do not edit.
+# Hold Line: Forge manifest TEMPLATE. Do not edit manifest.yml by hand: run `npm run variant:judging`
+# or `npm run variant:marketplace` (scripts/render-manifest.mjs) which fills the {{placeholders}}
+# from variants/<name>.json. One codebase, two Forge apps (an app submitted to Marketplace
+# cannot also be shared by install link, so the judging copy is a separate app id).
+modules:
+  # --- The hard block. Only jira:workflowValidator can stop a transition. ---
+  # https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-workflow-validator/
+  jira:workflowValidator:
+    - key: hold-line-validator
+      name: Hold Line (change freeze)
+      description: Blocks moves into held statuses while a freeze is active, unless the owners have cleared this one issue.
+      function: validate
+
+  # --- Where people see and use it ---
+  jira:issuePanel:
+    - key: hold-line-panel
+      title: Hold Line
+      icon: https://raw.githubusercontent.com/demir-sama/hold-line/main/static/assets/logo.png
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+  jira:globalPage:
+    - key: hold-line-page
+      title: Hold Line
+      resource: global-page
+      resolver:
+        function: resolver
+      render: native
+
+  # --- Rovo: the Freeze Clerk agent (read-only actions) and the MCP tools ---
+  rovo:agent:
+    - key: freeze-clerk
+      name: Freeze Clerk
+      description: Explains why a change is held, builds the case file and names who can clear it. Never grants an exception.
+      icon: resource:agent-resource;icons/hold-line.svg
+      prompt: resource:agent-resource;prompts/freeze-clerk.txt
+      conversationStarters:
+        - Why is this issue held?
+        - Who can clear this issue?
+        - Build the case file for this exception
+      actions:
+        - get-hold-status
+        - build-case-file
+        - find-approvers
+        - list-clearances
+  rovo:mcp:
+    - key: hold-line-mcp
+      name: Hold Line MCP
+      tools:
+        - get-hold-status
+        - request-exception
+        - list-clearances
+
+  action:
+    - key: get-hold-status
+      name: Get hold status
+      function: agent-get-hold-status
+      actionVerb: GET
+      description: Tells whether a change freeze currently holds a Jira issue, which freeze, until when, and any clearances.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "The Jira issue key, for example NWF-12." }
+    - key: build-case-file
+      name: Build case file
+      function: agent-build-case-file
+      actionVerb: GET
+      description: Builds the exception case file for a held issue - what it touches, who owns the risk, the policy - using the Teamwork Graph where available.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "The Jira issue key, for example NWF-12." }
+    - key: find-approvers
+      name: Find approvers
+      function: agent-find-approvers
+      actionVerb: GET
+      description: Names how many people can clear an exception for an issue and which teams own the risk. Never approves anything.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "The Jira issue key, for example NWF-12." }
+    - key: list-clearances
+      name: List clearances
+      function: agent-list-clearances
+      actionVerb: GET
+      description: Lists exception requests and clearances recorded on an issue with their status and expiry.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "The Jira issue key, for example NWF-12." }
+    - key: request-exception
+      name: Request exception
+      function: mcp-request-exception
+      actionVerb: CREATE
+      description: Files a clearance request for a held issue. It does not grant anything; a listed human approver must clear it in Jira.
+      inputs:
+        issueKey: { title: Issue key, type: string, required: true, description: "The Jira issue key, for example NWF-12." }
+        reason: { title: Reason, type: string, required: true, description: "Why this change must go out during the freeze (at least 10 characters)." }
+        risk: { title: Risk if it waits, type: string, required: false, description: "What happens if the change waits until the freeze ends." }
+        rollback: { title: Rollback plan, type: string, required: false, description: "How the change is undone if it goes wrong." }
+        ttlHours: { title: Hours, type: integer, required: false, description: "How long the clearance should last, 1 to 24. Default 4." }
+
+  # --- Events and schedules ---
+  trigger:
+    - key: hold-line-installed
+      function: on-installed
+      events: [avi:forge:installed:app]
+    - key: hold-line-version-released
+      function: on-version-released
+      events: [avi:jira:released:version]
+    - key: hold-line-issue-updated
+      function: on-issue-updated
+      events: [avi:jira:updated:issue]
+  # Erase everything we stored when the app is uninstalled (Atlassian personal-data rules).
+  # https://developer.atlassian.com/platform/forge/events-reference/life-cycle/
+  preUninstall:
+    - key: hold-line-cleanup
+      function: on-uninstall
+  scheduledTrigger:
+    - key: hold-line-personal-data-report
+      function: report-personal-data
+      interval: day
+
+  function:
+    - { key: validate, handler: validator/index.validate }
+    - { key: resolver, handler: resolvers/index.handler }
+    - { key: agent-get-hold-status, handler: agent/actions.getHoldStatus }
+    - { key: agent-build-case-file, handler: agent/actions.buildCaseFile }
+    - { key: agent-find-approvers, handler: agent/actions.findApprovers }
+    - { key: agent-list-clearances, handler: agent/actions.listClearances }
+    - { key: mcp-request-exception, handler: mcp/actions.requestExceptionTool }
+    - { key: on-installed, handler: triggers/events.onInstalled }
+    - { key: on-version-released, handler: triggers/events.onVersionReleased }
+    - { key: on-issue-updated, handler: triggers/events.onIssueUpdated }
+    - { key: report-personal-data, handler: triggers/events.reportPersonalData }
+    - { key: on-uninstall, handler: triggers/events.onUninstall }
+
+resources:
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+  - key: global-page
+    path: src/frontend/global-page.jsx
+  - key: agent-resource
+    path: resource/agent
+
+permissions:
+  scopes:
+    # Jira: read issues/projects/versions; write for the audit comment and the demo seed.
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-project        # create the demo version (Seed button)
+    # Teamwork Graph (Preview), read-only, as the current user. Missing scopes silently return nothing.
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:version:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    # Own hosted storage, and the personal-data reporting API.
+    - storage:app
+    - report:personal-data
+  # No external egress: nothing leaves Atlassian. (No `external:` block on purpose.)
+
+app:
+  id: "PLACEHOLDER-judging-app-id (ari:cloud:ecosystem::app/... from `forge register`)"
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # app.rovo metadata: off (HL_APP_ROVO=1 to include; see scripts/render-manifest.mjs)

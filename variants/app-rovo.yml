@@ -1,0 +1,9 @@
+  # Required once an app defines rovo:mcp (enforced from 5 Jan 2027).
+  # https://developer.atlassian.com/platform/forge/manifest-reference/#rovo
+  rovo:
+    tag: holdline
+    description: Change-freeze guard with owner-routed exceptions
+    keywords:
+      - freeze
+      - exception
+      - approvers
