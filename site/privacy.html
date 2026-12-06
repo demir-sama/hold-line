@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hold Line Privacy Policy</title><style>:root{color-scheme:dark}body{margin:0;background:#0b0b0c;color:#f5f0e6;font:17px/1.65 system-ui,Helvetica,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 24px}a{color:#ffb000}h1,h2{letter-spacing:.02em}h1{border-bottom:6px solid #ffb000;display:inline-block;padding-bottom:6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #3a3a3d;padding:8px;text-align:left;vertical-align:top}code{background:#1c1c1f;padding:1px 5px;border-radius:4px}</style></head><body><main><p><a href="index.html">&larr; Hold Line</a></p><h1>Hold Line Privacy Policy</h1>
+<p><em>DRAFT for hosting at a public URL (e.g. Vercel) before the Marketplace submission. Last updated: 6 December 2026.</em></p>
+<p>Hold Line (&quot;the app&quot;) is a free Forge app for Jira Cloud that holds changes during a change freeze and routes exception requests to the right owners. It is built and maintained by Demir (GitHub: demir-sama).</p>
+<p>This policy says what the app stores, where, why, and how to get it removed. It applies to everyone, everywhere.</p>
+<h2>1. Where your data lives</h2>
+<p>Hold Line runs entirely on Atlassian's Forge platform. It stores data only in <strong>Forge hosted storage</strong> inside Atlassian's infrastructure. It has <strong>no external servers, no database of its own and no outbound network access</strong> (its manifest declares no egress). The developer does not receive a copy of your data.</p>
+<p>Because the app stores data only in Forge hosted storage, it is designed to be eligible for Atlassian data residency: where your site's data residency is pinned, the app's stored data follows it. The in-scope data is listed in section 2. See: <a href="https://developer.atlassian.com/platform/forge/data-residency/">https://developer.atlassian.com/platform/forge/data-residency/</a></p>
+<h2>2. What the app stores</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Why</th>
+<th>Contains personal data?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freeze definitions: name, start and end time, project keys, held status ids, optional policy link and summary, optional approver account ids</td>
+<td>To know when to hold a change</td>
+<td>Approver account ids only</td>
+</tr>
+<tr>
+<td>Exception requests and clearances: issue key, free-text reason, risk and rollback notes, status, expiry, and the Atlassian <strong>account id</strong> of the requester and the decider</td>
+<td>To record who asked for and who allowed an exception</td>
+<td>Account ids; free text if you type personal details into it (please do not)</td>
+</tr>
+<tr>
+<td>Audit log: event type, issue key, time, and account id of the person involved</td>
+<td>To give admins a trail of every block, request, clearance and refusal</td>
+<td>Account ids</td>
+</tr>
+<tr>
+<td>A list of account ids the app has stored, with the time each was last used</td>
+<td>To meet Atlassian's personal data reporting requirement</td>
+<td>Account ids</td>
+</tr>
+</tbody>
+</table>
+<p>The app stores <strong>account ids only</strong>. It does not store names, email addresses or profile pictures. Display names and avatars are fetched from Jira at the moment they are shown and are not kept.</p>
+<h2>3. What the app reads from Atlassian</h2>
+<p>To do its job the app reads Jira issues, projects and versions, and it reads Atlassian Teamwork Graph data (which team is linked to a project, linked deployments, owners of a linked policy page) <strong>as the signed-in user, at the time they ask</strong>. It writes a short comment on an issue when an exception is cleared or refused. Each permission is listed with its reason on the Marketplace listing.</p>
+<h2>4. What the app does not do</h2>
+<ul>
+<li>It does not sell, share, or transfer your data to anyone.</li>
+<li>It does not use your data to train AI models. The optional Rovo agent (Freeze Clerk) and MCP tools run inside Atlassian's platform and use only what the app's own functions return to the signed-in user.</li>
+<li>It does not include advertising or third-party analytics.</li>
+<li>It does not make decisions about people. An agent can look up and explain, but only a named human approver can grant an exception.</li>
+</ul>
+<h2>5. Personal data reporting and erasure</h2>
+<p>Hold Line reports the account ids it stores to Atlassian's personal data reporting API, at least once a day, as Atlassian requires. If Atlassian tells the app an account was closed, the app erases that account id from its records and replaces it with <code>erased:account-closed</code>. Details: <a href="https://developer.atlassian.com/platform/forge/user-privacy-guidelines/">https://developer.atlassian.com/platform/forge/user-privacy-guidelines/</a></p>
+<p>When the app is <strong>uninstalled</strong>, it runs a clean-up step that deletes everything it stored.</p>
+<p>Admins can also delete all Hold Line data at any time from the app page (&quot;Reset Hold Line data&quot;).</p>
+<h2>6. Retention</h2>
+<p>Data is kept while the app is installed so that the audit trail stays useful. Account ids are removed on account closure or uninstall as described above.</p>
+<h2>7. Security</h2>
+<p>The app relies on the security controls of the Forge platform (see Atlassian's Forge security documentation) and is built to meet Atlassian's Marketplace cloud security requirements. Report a vulnerability through the support page.</p>
+<h2>8. Demo data</h2>
+<p>The &quot;Seed demo data&quot; button creates made-up data for a fictional company (&quot;Northwind Freight&quot;) in a Jira project you choose. It contains no real people or companies.</p>
+<h2>9. Your rights and questions</h2>
+<p>Because the developer holds no copy of your data, requests to access or delete it are handled by your Jira site administrators (they own the data) and by Atlassian. For questions about this policy contact the developer through the support page: <code>https://github.com/demir-sama/hold-line/issues</code>.</p>
+<h2>10. Changes</h2>
+<p>If this policy changes materially, the new version is published at this URL with a new date, and the Marketplace listing is updated.</p>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hold Line Support</title><style>:root{color-scheme:dark}body{margin:0;background:#0b0b0c;color:#f5f0e6;font:17px/1.65 system-ui,Helvetica,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 24px}a{color:#ffb000}h1,h2{letter-spacing:.02em}h1{border-bottom:6px solid #ffb000;display:inline-block;padding-bottom:6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #3a3a3d;padding:8px;text-align:left;vertical-align:top}code{background:#1c1c1f;padding:1px 5px;border-radius:4px}</style></head><body><main><p><a href="index.html">&larr; Hold Line</a></p><h1>Hold Line Support</h1>
+<p><em>DRAFT for hosting at a public URL (e.g. Vercel) before the Marketplace submission. Last updated: 6 December 2026.</em></p>
+<p>Hold Line is a free Jira Cloud app. Support is best-effort by its maintainer, Demir (GitHub: demir-sama), and is the same for everyone worldwide.</p>
+<h2>Get help</h2>
+<ul>
+<li><strong>Bugs and questions:</strong> open an issue at <a href="https://github.com/demir-sama/hold-line/issues">https://github.com/demir-sama/hold-line/issues</a> (do not post personal data, secrets, or full audit exports).</li>
+<li><strong>Security problems:</strong> <code>{{NEEDS_LEE: security contact email}}</code>. Please do not open a public issue for a vulnerability. Expect an acknowledgement within 3 working days. <em>(Confirm this commitment before publishing: Lee.)</em></li>
+<li><strong>Privacy questions:</strong> see the <a href="privacy.html">privacy policy</a>.</li>
+</ul>
+<h2>Response times</h2>
+<p>Best effort. Aim: first reply within 3 working days, any day of the week except public holidays where the maintainer lives. This is not a service-level agreement. <em>(Confirm before publishing: Lee.)</em></p>
+<h2>Quick answers</h2>
+<p><strong>A change is blocked and I need it to go through.</strong> Open the issue, open the Hold Line panel, and choose &quot;Request a clearance&quot;. The people who own the risk (taken from the Teamwork Graph where available) are the only ones who can clear it. A clearance is for one issue, lasts a few hours, and is used up by the first move.</p>
+<p><strong>Nobody can approve.</strong> The panel says why. Ask a Jira administrator to add an approver to the freeze.</p>
+<p><strong>I can't see the Hold Line panel.</strong> Issue panels must be shown for the issue: use the panel button on the issue, or an admin can choose &quot;Show for all work items&quot;.</p>
+<p><strong>The validator isn't blocking anything.</strong> Hold Line is added to a workflow transition as a validator (company-managed projects). Open the workflow, select the transition into the held status, and add the &quot;Hold Line (change freeze)&quot; validator. Make sure the freeze covers the project and that &quot;held statuses&quot; include the transition's target status.</p>
+<p><strong>Can it block a version release?</strong> Jira does not let apps veto a release. Hold Line flags a release made during a freeze in the audit log, and can optionally set the version back to unreleased.</p>
+<p><strong>Does the Rovo agent approve things?</strong> No. It explains and looks things up. Only a named human approver can clear an exception.</p>
+<p><strong>How do I remove my data?</strong> Uninstalling the app deletes everything it stored. Admins can also use &quot;Reset Hold Line data&quot; on the app page.</p>
+<h2>Documentation</h2>
+<p>README: <a href="https://github.com/demir-sama/hold-line#readme">https://github.com/demir-sama/hold-line#readme</a></p>
+</main></body></html>
