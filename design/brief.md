@@ -11,5 +11,5 @@
 
 **In-app constraint (honest):** Forge UI Kit only accepts Atlassian design tokens, so in-app amber is carried by the warning tokens and the near-black by Jira dark mode. The full near-black + amber look lives in the logo, listing banners, the hosted pages and the demo video. If time allows (post-spike), a Custom UI global page can carry the full palette.
 
-**Assets:** `static/assets/logo.svg`, `logo.png`, `logo-wordmark.svg`; `resource/agent/icons/hold-line.svg` (agent avatar); `src/theme/logo-data.js` (generated data URI for UI Kit).
+**Assets:** `static/assets/logo.svg`, `logo-wordmark.svg` (PNG renders are generated, not committed); `resource/agent/icons/hold-line.svg` (agent avatar); `src/theme/logo-data.js` (generated data URI for UI Kit).
 **Copy:** `src/theme/copy.js`.

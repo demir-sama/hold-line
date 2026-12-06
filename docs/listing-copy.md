@@ -34,7 +34,7 @@ Hold Line keeps the freeze **and** handles the exception.
 - Rovo agent and MCP tools that explain and request, never approve
 
 ## Assets to produce (Lee-approved art direction: near-black + amber hold-short marking)
-- Logo 144x144 PNG: `static/assets/logo.png` (256px now; export 144 and 512)
+- Logo 144x144 PNG: export from `static/assets/logo.svg` (PNG renders are generated, not committed)
 - Banner / highlight images 1840x900: 3 to 5 screenshots from the judging site (global page, held message on a transition, issue panel with case file, cleared state, audit log) with short amber captions
 - Demo video (the Codegeist demo cut, uploaded by Lee to YouTube)
 

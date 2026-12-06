@@ -16,7 +16,7 @@ modules:
   jira:issuePanel:
     - key: hold-line-panel
       title: Hold Line
-      icon: https://raw.githubusercontent.com/demir-sama/hold-line/main/static/assets/logo.png
+      icon: resource:agent-resource;icons/hold-line.svg
       resource: issue-panel
       resolver:
         function: resolver
