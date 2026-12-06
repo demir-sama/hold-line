@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+*.log
+.forge/
+.DS_Store
+coverage/
+dist/
+build/
+# Forge credentials must never be committed
+.forge-credentials*
+FORGE_API_TOKEN*

@@ -1,0 +1,29 @@
+{
+  "name": "hold-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hold Line: the freeze that knows who to ask. A Forge app for Jira (Codegeist 2026).",
+  "type": "module",
+  "scripts": {
+    "variant": "node scripts/render-manifest.mjs",
+    "variant:judging": "node scripts/render-manifest.mjs judging",
+    "variant:marketplace": "node scripts/render-manifest.mjs marketplace",
+    "lint": "forge lint --non-interactive",
+    "test": "vitest run",
+    "check": "npm run test && npm run lint"
+  },
+  "author": "Demir (demir-sama)",
+  "license": "MIT",
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "markdown-it": "^15.0.3",
+    "vitest": "^5.1.2"
+  }
+}
